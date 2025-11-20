@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="so">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Restaurant</title>
+
+    <!-- ===== CSS ===== -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #111;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        /* ===== NAVBAR ===== */
+        
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px 10%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        header h1 {
+            font-size: 1.8em;
+            color: gold;
+            letter-spacing: 2px;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: gold;
+        }
+        /* ===== HERO SECTION ===== */
+        
+        .hero {
+            background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 3em;
+            color: gold;
+            text-shadow: 2px 2px 5px #000;
+        }
+        
+        .hero p {
+            font-size: 1.2em;
+            color: #eee;
+            margin: 20px 0;
+        }
+        
+        .hero button {
+            background: gold;
+            border: none;
+            color: #000;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .hero button:hover {
+            background: #d4af37;
+            transform: scale(1.05);
+        }
+        /* ===== MENU SECTION ===== */
+        
+        .menu {
+            padding: 100px 10% 60px;
+            background: #1b1b1b;
+            text-align: center;
+        }
+        
+        .menu h2 {
+            color: gold;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        
+        .menu-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        
+        .item {
+            background: #222;
+            border-radius: 10px;
+            width: 280px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+        }
+        
+        .item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .item h3 {
+            color: gold;
+            margin: 15px 0 5px;
+        }
+        
+        .item p {
+            font-size: 0.95em;
+            color: #ccc;
+            padding: 0 10px 10px;
+        }
+        /* ===== RESERVATION SECTION ===== */
+        
+        .reservation {
+            padding: 80px 10%;
+            background: #000;
+            text-align: center;
+        }
+        
+        .reservation h2 {
+            color: gold;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+        }
+        
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            background: #1b1b1b;
+            color: #fff;
+            font-size: 1em;
+        }
+        
+        button.submit-btn {
+            width: 100%;
+            background: gold;
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        button.submit-btn:hover {
+            background: #d4af37;
+        }
+        /* ===== FOOTER ===== */
+        
+        footer {
+            background: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+        /* ===== RESPONSIVE ===== */
+        
+        @media (max-width: 900px) {
+            nav ul {
+                display: none;
+            }
+            .menu-items {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <h1>VIP Restaurant</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reservation">Reserve</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="home" class="hero">
+        <h2>Welcome to VIP Restaurant</h2>
+        <p>Where luxury dining meets unforgettable taste 🍷</p>
+        <button onclick="reserveTable()">Reserve a Table</button>
+    </section>
+
+    <!-- ===== MENU SECTION ===== -->
+    <section id="menu" class="menu">
+        <h2>Our Special Menu</h2>
+        <div class="menu-items">
+            <div class="item">
+                <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=800&q=80" alt="Steak">
+                <h3>Grilled Steak</h3>
+                <p>Premium beef cooked to perfection with special spices.</p>
+            </div>
+            <div class="item">
+                <img src="https://images.unsplash.com/photo-1604908177225-ef3e0415b9d5?auto=format&fit=crop&w=800&q=80" alt="Pasta">
+                <h3>Italian Pasta</h3>
+                <p>Fresh homemade pasta with rich creamy sauce.</p>
+            </div>
+            <div class="item">
+                <img src="https://images.unsplash.com/photo-1617196037302-3a8d81b6b4a2?auto=format&fit=crop&w=800&q=80" alt="Dessert">
+                <h3>Chocolate Dessert</h3>
+                <p>Luxury dessert with Belgian chocolate and fruit topping.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESERVATION ===== -->
+    <section id="reservation" class="reservation">
+        <h2>Book a Table</h2>
+        <form onsubmit="bookNow(event)">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <select id="people" required>
+        <option value="">Number of People</option>
+        <option>1</option><option>2</option><option>3</option><option>4</option>
+        <option>5+</option>
+      </select>
+            <input type="datetime-local" id="datetime" required>
+            <button class="submit-btn" type="submit">Reserve Now</button>
+        </form>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>© 2025 VIP Restaurant | Designed by ChatGPT 🍽️</p>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        function reserveTable() {
+            window.location.href = "#reservation";
+        }
+
+        function bookNow(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Thank you ${name}! Your VIP table has been reserved successfully 🍾`);
+            event.target.reset();
+        }
+    </script>
+</body>
+
+</html>

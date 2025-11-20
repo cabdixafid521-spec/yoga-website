@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="so">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marketing Website</title>
+
+    <!-- ===== CSS ===== -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+        
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0066ff, #00ccff);
+            color: #fff;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header h1 {
+            font-size: 1.8em;
+            letter-spacing: 1px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ffea00;
+        }
+        /* ===== HERO SECTION ===== */
+        
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 10%;
+            background: #fff;
+        }
+        
+        .hero-text {
+            max-width: 50%;
+        }
+        
+        .hero-text h2 {
+            font-size: 2.5em;
+            color: #0066ff;
+        }
+        
+        .hero-text p {
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        
+        .hero-text button {
+            background: #0066ff;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: 0.3s;
+        }
+        
+        .hero-text button:hover {
+            background: #0044cc;
+        }
+        
+        .hero img {
+            width: 45%;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        /* ===== SERVICES ===== */
+        
+        .services {
+            padding: 60px 10%;
+            background: #f0f8ff;
+            text-align: center;
+        }
+        
+        .services h2 {
+            font-size: 2em;
+            color: #0066ff;
+            margin-bottom: 40px;
+        }
+        
+        .service-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .service {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 30%;
+            transition: 0.3s;
+        }
+        
+        .service:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service h3 {
+            color: #0066ff;
+            margin-bottom: 15px;
+        }
+        
+        .service p {
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        /* ===== CONTACT FORM ===== */
+        
+        .contact {
+            background: #fff;
+            padding: 60px 10%;
+            text-align: center;
+        }
+        
+        .contact h2 {
+            color: #0066ff;
+            margin-bottom: 30px;
+        }
+        
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        button.submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #0066ff;
+            color: white;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        button.submit-btn:hover {
+            background: #0044cc;
+        }
+        /* ===== FOOTER ===== */
+        
+        footer {
+            background: #1e1e1e;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        footer a {
+            color: #00ccff;
+            text-decoration: none;
+        }
+        /* ===== RESPONSIVE ===== */
+        
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text,
+            .hero img {
+                max-width: 100%;
+            }
+            .service {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <h1>SmartMarketing</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h2>Boost Your Business with Smart Marketing</h2>
+            <p>We help brands grow through creative digital strategies and modern marketing campaigns that truly connect with your audience.</p>
+            <button onclick="showMessage()">Get Started</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=800&q=80" alt="Marketing Image">
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="services">
+        <h2>Our Services</h2>
+        <div class="service-container">
+            <div class="service">
+                <h3>Digital Marketing</h3>
+                <p>Grow your brand visibility and reach new customers with social media, SEO, and email marketing strategies.</p>
+            </div>
+            <div class="service">
+                <h3>Brand Strategy</h3>
+                <p>We help you craft a unique identity that resonates with your audience and keeps your brand top of mind.</p>
+            </div>
+            <div class="service">
+                <h3>Content Creation</h3>
+                <p>Engaging content that converts — from videos to blog posts, we make your message shine across all platforms.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <form onsubmit="submitForm(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+            <button class="submit-btn" type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>© 2025 SmartMarketing | Designed by <a href="#">ChatGPT</a></p>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        function showMessage() {
+            alert("Welcome! Let's grow your business together 🚀");
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Thanks, ${name}! Your message has been received ✅`);
+            event.target.reset();
+        }
+    </script>
+</body>
+
+</html>

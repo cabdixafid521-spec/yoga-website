@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="so">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Form Validation - Tusaale</title>
+    <style>
+        /* ----------------------------
+       Basic reset & layout
+       ---------------------------- */
+        
+         :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --accent: #2563eb;
+            --error: #ef4444;
+            --muted: #6b7280;
+            --success: #10b981;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        body {
+            margin: 0;
+            padding: 40px;
+            background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+            color: #0f172a;
+            display: flex;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 760px;
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.08);
+            padding: 28px;
+        }
+        
+        h1 {
+            margin: 0 0 10px;
+            font-size: 20px
+        }
+        
+        p.lead {
+            margin: 0 0 20px;
+            color: var(--muted)
+        }
+        
+        form {
+            display: grid;
+            gap: 14px
+        }
+        
+        .row {
+            display: flex;
+            gap: 12px
+        }
+        
+        .col {
+            flex: 1;
+            min-width: 0
+        }
+        
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #0b1220;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #e6e9ef;
+            background: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: box-shadow .12s, border-color .12s;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+            border-color: var(--accent);
+        }
+        
+        .hint {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 6px
+        }
+        
+        .error {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none
+        }
+        
+        .success {
+            color: var(--success);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none
+        }
+        
+        .input-wrap {
+            position: relative
+        }
+        
+        .input-valid {
+            position: absolute;
+            right: 10px;
+            top: 36px;
+            font-size: 14px;
+            display: none
+        }
+        
+        .input-valid.ok {
+            color: var(--success);
+            display: block
+        }
+        
+        .input-valid.bad {
+            color: var(--error);
+            display: block
+        }
+        
+        button {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 0;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
+        }
+        
+        button[disabled] {
+            opacity: .6;
+            cursor: not-allowed;
+            box-shadow: none
+        }
+        
+        .small {
+            font-size: 13px;
+            color: var(--muted)
+        }
+        
+        .password-meter {
+            height: 8px;
+            width: 100%;
+            background: #eef2f6;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .password-meter>i {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f97316, #f59e0b);
+            transition: width .18s;
+        }
+        /* accessible focus for errors */
+        
+        .has-error input,
+        .has-error textarea,
+        .has-error select {
+            border-color: var(--error);
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.06);
+        }
+        /* responsive */
+        
+        @media (max-width:560px) {
+            .row {
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" role="main">
+        <h1>Foom Tusaale — Validation (HTML/CSS/JS)</h1>
+        <p class="lead">Buuxi xogta hoos ku qoran — JavaScript ayaa hubin doona saxnaanta kahor inta aanu dirin.</p>
+
+        <form id="signupForm" novalidate>
+            <div class="row">
+                <div class="col">
+                    <label for="fname">Magaca Hore *</label>
+                    <div class="input-wrap" id="wrap-first">
+                        <input id="fname" name="fname" type="text" aria-describedby="fnameHint" required minlength="2" />
+                        <div class="input-valid" id="fnameIcon" aria-hidden="true"></div>
+                        <div class="error" id="fnameError">Fadlan gali magacaaga hore (ugu yaraan 2 xaraf).</div>
+                        <div class="hint" id="fnameHint">Magacaaga sida saxda ah uga qor (tusaale: Axmed).</div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <label for="lname">Magaca Dambe *</label>
+                    <div class="input-wrap" id="wrap-last">
+                        <input id="lname" name="lname" type="text" required minlength="2" />
+                        <div class="input-valid" id="lnameIcon"></div>
+                        <div class="error" id="lnameError">Fadlan gali magaca dambe (ugu yaraan 2 xaraf).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <label for="email">Email *</label>
+                <div class="input-wrap" id="wrap-email">
+                    <input id="email" name="email" type="email" required />
+                    <div class="input-valid" id="emailIcon"></div>
+                    <div class="error" id="emailError">Fadlan gali email sax ah (tusaale: tusaale@domain.com).</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label for="phone">Telefoon (optional)</label>
+                    <div class="input-wrap" id="wrap-phone">
+                        <input id="phone" name="phone" type="tel" placeholder="+252612345678" />
+                        <div class="input-valid" id="phoneIcon"></div>
+                        <div class="error" id="phoneError">Hadii aad geliso, fadlan isticmaal format +countrycode followed by number.</div>
+                        <div class="hint">Format: +2526xxxxxxx ama 061xxxxxxx.</div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <label for="dob">Taariikh Dhalasho *</label>
+                    <div class="input-wrap" id="wrap-dob">
+                        <input id="dob" name="dob" type="date" required aria-describedby="dobHint" />
+                        <div class="input-valid" id="dobIcon"></div>
+                        <div class="error" id="dobError">Waa in aad ugu yaraan tahay 13 sano jir.</div>
+                        <div class="hint" id="dobHint">Taariikhda aad dhashay dooro.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <label for="password">Password *</label>
+                <div class="input-wrap" id="wrap-pass">
+                    <input id="password" name="password" type="password" required minlength="8" aria-describedby="passHint" />
+                    <div class="input-valid" id="passIcon"></div>
+                    <div class="password-meter" aria-hidden="true"><i id="passMeter"></i></div>
+                    <div class="error" id="passError">Password-ka waa inuu noqdaa ugu yaraan 8 xaraf, hal xaraf weyn, hal nambar iyo hal calaamad caadi ah.</div>
+                    <div class="hint" id="passHint">Ugu yaraan 8 xaraf, hal uppercase, hal nambar, hal calaamad (e.g. !?#$).</div>
+                </div>
+            </div>
+
+            <div>
+                <label for="confirm">Confirm Password *</label>
+                <div class="input-wrap" id="wrap-confirm">
+                    <input id="confirm" name="confirm" type="password" required />
+                    <div class="input-valid" id="confirmIcon"></div>
+                    <div class="error" id="confirmError">Passwords-ka ma is waafaqayaan.</div>
+                </div>
+            </div>
+
+            <div>
+                <label for="bio">Bio (optional)</label>
+                <textarea id="bio" name="bio" rows="3" maxlength="300" placeholder="Wax yar ka qor naftaada..."></textarea>
+                <div class="small">Ugu badnaan 300 xaraf.</div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
+                <input id="agree" type="checkbox" required />
+                <label for="agree" class="small">Waxaan ogolahay shuruudaha (required).</label>
+            </div>
+            <div class="error" id="agreeError" style="display:none">Waad u baahan tahay inaad ogolaato shuruudaha si aad u dirto.</div>
+
+            <div style="margin-top:8px">
+                <button id="submitBtn" type="submit" disabled>Dir</button>
+            </div>
+
+            <div id="formResult" class="success" style="display:none;margin-top:12px">Foomka si guul leh ayaa loo gudbiyay (tusaale ahaan)!</div>
+        </form>
+    </div>
+
+    <script>
+        // Helper selectors
+        const form = document.getElementById('signupForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const fields = {
+            fname: document.getElementById('fname'),
+            lname: document.getElementById('lname'),
+            email: document.getElementById('email'),
+            phone: document.getElementById('phone'),
+            dob: document.getElementById('dob'),
+            password: document.getElementById('password'),
+            confirm: document.getElementById('confirm'),
+            agree: document.getElementById('agree')
+        };
+        const errors = {
+            fname: document.getElementById('fnameError'),
+            lname: document.getElementById('lnameError'),
+            email: document.getElementById('emailError'),
+            phone: document.getElementById('phoneError'),
+            dob: document.getElementById('dobError'),
+            password: document.getElementById('passError'),
+            confirm: document.getElementById('confirmError'),
+            agree: document.getElementById('agreeError')
+        };
+        const icons = {
+            fname: document.getElementById('fnameIcon'),
+            lname: document.getElementById('lnameIcon'),
+            email: document.getElementById('emailIcon'),
+            phone: document.getElementById('phoneIcon'),
+            dob: document.getElementById('dobIcon'),
+            password: document.getElementById('passIcon'),
+            confirm: document.getElementById('confirmIcon')
+        };
+        const meter = document.getElementById('passMeter');
+        const formResult = document.getElementById('formResult');
+
+        // Validation helpers
+        function isNotEmpty(val) {
+            return val && val.trim().length >= 2;
+        }
+
+        function validateEmail(value) {
+            // simple but practical regex for email (not perfect but ok for client-side)
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+            return re.test(value);
+        }
+
+        function validatePhone(value) {
+            if (!value) return true; // optional
+            // Accepts formats like +252612345678 or 0612345678 (digits and leading +)
+            const re = /^(\+?\d{7,15})$/;
+            return re.test(value.replace(/\s+/g, ''));
+        }
+
+        function ageFromDOB(dobStr) {
+            if (!dobStr) return 0;
+            const dob = new Date(dobStr);
+            const now = new Date();
+            let age = now.getFullYear() - dob.getFullYear();
+            const m = now.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age--;
+            return age;
+        }
+
+        function passwordStrength(pw) {
+            // returns score 0..4
+            let score = 0;
+            if (pw.length >= 8) score++;
+            if (/[A-Z]/.test(pw)) score++;
+            if (/[0-9]/.test(pw)) score++;
+            if (/[\W_]/.test(pw)) score++;
+            return score;
+        }
+
+        function validatePassword(pw) {
+            return pw.length >= 8 && /[A-Z]/.test(pw) && /[0-9]/.test(pw) && /[\W_]/.test(pw);
+        }
+
+        // UI helpers
+        function showError(fieldName) {
+            errors[fieldName].style.display = 'block';
+            const wrap = document.getElementById('wrap-' + fieldName) || document.getElementById('wrap-' + (fieldName === 'password' ? 'pass' : fieldName));
+            if (wrap) wrap.classList.add('has-error');
+            if (icons[fieldName]) {
+                icons[fieldName].textContent = '✖';
+                icons[fieldName].className = 'input-valid bad';
+            }
+        }
+
+        function showOk(fieldName) {
+            if (errors[fieldName]) errors[fieldName].style.display = 'none';
+            const wrap = document.getElementById('wrap-' + fieldName) || document.getElementById('wrap-' + (fieldName === 'password' ? 'pass' : fieldName));
+            if (wrap) wrap.classList.remove('has-error');
+            if (icons[fieldName]) {
+                icons[fieldName].textContent = '✔';
+                icons[fieldName].className = 'input-valid ok';
+            }
+        }
+
+        function clearIcon(fieldName) {
+            if (icons[fieldName]) {
+                icons[fieldName].textContent = '';
+                icons[fieldName].style.display = 'none';
+            }
+        }
+
+        // Field validators (returns boolean)
+        function checkFirst() {
+            const v = fields.fname.value;
+            if (!isNotEmpty(v)) {
+                showError('fname');
+                return false;
+            }
+            showOk('fname');
+            return true;
+        }
+
+        function checkLast() {
+            const v = fields.lname.value;
+            if (!isNotEmpty(v)) {
+                showError('lname');
+                return false;
+            }
+            showOk('lname');
+            return true;
+        }
+
+        function checkEmail() {
+            const v = fields.email.value;
+            if (!validateEmail(v)) {
+                showError('email');
+                return false;
+            }
+            showOk('email');
+            return true;
+        }
+
+        function checkPhone() {
+            const v = fields.phone.value;
+            if (!validatePhone(v)) {
+                showError('phone');
+                return false;
+            }
+            showOk('phone');
+            return true;
+        }
+
+        function checkDOB() {
+            const v = fields.dob.value;
+            const age = ageFromDOB(v);
+            if (age < 13) {
+                showError('dob');
+                return false;
+            }
+            showOk('dob');
+            return true;
+        }
+
+        function checkPassword() {
+            const v = fields.password.value;
+            const s = passwordStrength(v);
+            meter.style.width = (s / 4 * 100) + '%';
+            if (!validatePassword(v)) {
+                showError('password');
+                return false;
+            }
+            showOk('password');
+            return true;
+        }
+
+        function checkConfirm() {
+            if (fields.confirm.value !== fields.password.value || fields.confirm.value.length === 0) {
+                showError('confirm');
+                return false;
+            }
+            showOk('confirm');
+            return true;
+        }
+
+        function checkAgree() {
+            if (!fields.agree.checked) {
+                errors.agree.style.display = 'block';
+                return false;
+            }
+            errors.agree.style.display = 'none';
+            return true;
+        }
+
+        // Master check to toggle submit
+        function checkFormValidity() {
+            const ok = checkFirst() & checkLast() & checkEmail() & checkPhone() & checkDOB() & checkPassword() & checkConfirm() & checkAgree();
+            // bitwise & used to ensure all functions run for UI updates (returns 1 or 0)
+            submitBtn.disabled = !ok;
+            return !!ok;
+        }
+
+        // Event listeners for live validation
+        fields.fname.addEventListener('input', checkFirst);
+        fields.lname.addEventListener('input', checkLast);
+        fields.email.addEventListener('input', checkEmail);
+        fields.phone.addEventListener('input', checkPhone);
+        fields.dob.addEventListener('change', checkDOB);
+        fields.password.addEventListener('input', () => {
+            checkPassword();
+            checkConfirm();
+        });
+        fields.confirm.addEventListener('input', checkConfirm);
+        fields.agree.addEventListener('change', () => {
+            checkAgree();
+            checkFormValidity();
+        });
+
+        // initial check (for cases e.g. browser autofill)
+        window.addEventListener('load', () => {
+            checkFormValidity();
+        });
+
+        // Prevent browser native validation & handle submit
+        form.addEventListener('submit', function(evt) {
+            evt.preventDefault();
+            formResult.style.display = 'none';
+            if (!checkFormValidity()) {
+                // focus first invalid field
+                const firstInvalid = form.querySelector('.has-error input, .has-error textarea, .has-error select');
+                if (firstInvalid) firstInvalid.focus();
+                return;
+            }
+
+            // Example "submission" - here you would send data via fetch/XHR to server
+            // We'll simulate success:
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Diraya...';
+
+            // Simulate server call (for demo only) - replace with real fetch to server
+            setTimeout(() => {
+                submitBtn.textContent = 'Dir';
+                submitBtn.disabled = false;
+                formResult.style.display = 'block';
+                formResult.textContent = 'Foomka si guul leh ayaa loo gudbiyay — (Tijaabo ahaan).';
+                // Optionally: form.reset();
+            }, 900);
+        });
+
+        // Optional: submit on Enter within last field
+        form.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                // allow Enter to submit only if form is valid
+                if (checkFormValidity()) {
+                    form.dispatchEvent(new Event('submit', {
+                        cancelable: true
+                    }));
+                } else {
+                    e.preventDefault();
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
